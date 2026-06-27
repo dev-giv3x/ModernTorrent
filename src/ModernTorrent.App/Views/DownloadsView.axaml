@@ -1,0 +1,56 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="ModernTorrent.App.Views.DownloadsView">
+  <Grid Margin="28" RowDefinitions="Auto,*" RowSpacing="22">
+    <StackPanel>
+      <TextBlock Text="Загрузки" Classes="pageTitle" />
+      <TextBlock Text="Очередь, прогресс, скорость, сиды и пиры обновляются в реальном времени." Classes="subtle" />
+    </StackPanel>
+
+    <ScrollViewer Grid.Row="1">
+      <ItemsControl ItemsSource="{Binding Downloads}">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate>
+            <Border Classes="downloadRow">
+              <Grid RowDefinitions="Auto,Auto,Auto" ColumnDefinitions="*,160" RowSpacing="12" ColumnSpacing="16">
+                <StackPanel>
+                  <TextBlock Text="{Binding Title}" Classes="releaseTitle" TextWrapping="Wrap" />
+                  <TextBlock Text="{Binding SaveDirectory}" Classes="pathText" TextWrapping="Wrap" />
+                  <TextBlock Text="{Binding LastError}" Classes="subtle" TextWrapping="Wrap" IsVisible="{Binding HasError}" />
+                </StackPanel>
+                <StackPanel Grid.Column="1" Spacing="8">
+                  <TextBlock Text="{Binding StatusText}" Classes="pill" HorizontalAlignment="Right" />
+                  <Button Content="Пауза"
+                          IsVisible="{Binding CanPause}"
+                          Command="{Binding DataContext.PauseCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                          CommandParameter="{Binding}" />
+                  <Button Content="Продолжить"
+                          IsVisible="{Binding CanResume}"
+                          Command="{Binding DataContext.ResumeCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                          CommandParameter="{Binding}" />
+                  <Button Content="Удалить"
+                          Command="{Binding DataContext.RemoveCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                          CommandParameter="{Binding}" />
+                  <Button Content="Удалить с файлами"
+                          Classes="danger"
+                          Command="{Binding DataContext.RemoveWithDataCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                          CommandParameter="{Binding}" />
+                </StackPanel>
+
+                <ProgressBar Grid.Row="1" Grid.ColumnSpan="2" Minimum="0" Maximum="100" Value="{Binding Progress}" />
+
+                <Grid Grid.Row="2" Grid.ColumnSpan="2" ColumnDefinitions="*,*,*,*,Auto" ColumnSpacing="12">
+                  <TextBlock Text="{Binding ProgressText}" Classes="subtle" />
+                  <TextBlock Grid.Column="1" Text="{Binding SpeedText}" Classes="subtle" />
+                  <TextBlock Grid.Column="2" Text="{Binding SizeText}" Classes="subtle" />
+                  <TextBlock Grid.Column="3" Text="{Binding EtaText}" Classes="subtle" />
+                  <TextBlock Grid.Column="4" Text="{Binding SeedPeerText}" Classes="subtle" />
+                </Grid>
+              </Grid>
+            </Border>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </ScrollViewer>
+  </Grid>
+</UserControl>

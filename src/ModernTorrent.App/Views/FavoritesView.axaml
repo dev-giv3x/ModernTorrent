@@ -1,0 +1,42 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="ModernTorrent.App.Views.FavoritesView">
+  <Grid Margin="28" RowDefinitions="Auto,*" RowSpacing="22">
+    <Grid ColumnDefinitions="*,Auto">
+      <StackPanel>
+        <TextBlock Text="Избранное" Classes="pageTitle" />
+        <TextBlock Text="Быстрый список сохраненных фильмов, сериалов и аниме." Classes="subtle" />
+      </StackPanel>
+      <Button Grid.Column="1" Content="Обновить" Command="{Binding RefreshCommand}" />
+    </Grid>
+
+    <ScrollViewer Grid.Row="1">
+      <ItemsControl ItemsSource="{Binding Favorites}">
+        <ItemsControl.ItemsPanel>
+          <ItemsPanelTemplate>
+            <WrapPanel />
+          </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+          <DataTemplate>
+            <Border Classes="favoriteCard">
+              <Grid RowDefinitions="Auto,Auto,Auto,Auto">
+                <TextBlock Text="{Binding Title}" Classes="cardTitle" TextWrapping="Wrap" />
+                <TextBlock Grid.Row="1" Text="{Binding Kind}" Classes="cardMeta" />
+                <TextBlock Grid.Row="2" Text="{Binding Year, StringFormat='Год: {0}'}" Classes="subtle" />
+                <Grid Grid.Row="3" ColumnDefinitions="*,Auto" Margin="0,14,0,0">
+                  <TextBlock Text="{Binding Rating}" Classes="rating" />
+                  <Button Grid.Column="1"
+                          Content="Удалить"
+                          Classes="danger"
+                          Command="{Binding DataContext.RemoveCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                          CommandParameter="{Binding}" />
+                </Grid>
+              </Grid>
+            </Border>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </ScrollViewer>
+  </Grid>
+</UserControl>

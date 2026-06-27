@@ -1,0 +1,11 @@
+D:\modern\src\ModernTorrent.Core\bin\Debug\net9.0\ModernTorrent.Core.deps.json
+D:\modern\src\ModernTorrent.Core\bin\Debug\net9.0\ModernTorrent.Core.dll
+D:\modern\src\ModernTorrent.Core\bin\Debug\net9.0\ModernTorrent.Core.pdb
+D:\modern\src\ModernTorrent.Core\obj\Debug\net9.0\ModernTorrent.Core.GeneratedMSBuildEditorConfig.editorconfig
+D:\modern\src\ModernTorrent.Core\obj\Debug\net9.0\ModernTorrent.Core.AssemblyInfoInputs.cache
+D:\modern\src\ModernTorrent.Core\obj\Debug\net9.0\ModernTorrent.Core.AssemblyInfo.cs
+D:\modern\src\ModernTorrent.Core\obj\Debug\net9.0\ModernTorrent.Core.csproj.CoreCompileInputs.cache
+D:\modern\src\ModernTorrent.Core\obj\Debug\net9.0\ModernTorrent.Core.dll
+D:\modern\src\ModernTorrent.Core\obj\Debug\net9.0\refint\ModernTorrent.Core.dll
+D:\modern\src\ModernTorrent.Core\obj\Debug\net9.0\ModernTorrent.Core.pdb
+D:\modern\src\ModernTorrent.Core\obj\Debug\net9.0\ref\ModernTorrent.Core.dll

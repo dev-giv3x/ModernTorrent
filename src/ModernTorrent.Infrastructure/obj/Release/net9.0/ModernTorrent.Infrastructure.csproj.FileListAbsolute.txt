@@ -1,0 +1,15 @@
+D:\modern\src\ModernTorrent.Infrastructure\bin\Release\net9.0\ModernTorrent.Infrastructure.deps.json
+D:\modern\src\ModernTorrent.Infrastructure\bin\Release\net9.0\ModernTorrent.Infrastructure.dll
+D:\modern\src\ModernTorrent.Infrastructure\bin\Release\net9.0\ModernTorrent.Infrastructure.pdb
+D:\modern\src\ModernTorrent.Infrastructure\bin\Release\net9.0\ModernTorrent.Core.dll
+D:\modern\src\ModernTorrent.Infrastructure\bin\Release\net9.0\ModernTorrent.Core.pdb
+D:\modern\src\ModernTorrent.Infrastructure\obj\Release\net9.0\ModernTorrent.Infrastructure.csproj.AssemblyReference.cache
+D:\modern\src\ModernTorrent.Infrastructure\obj\Release\net9.0\ModernTorrent.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+D:\modern\src\ModernTorrent.Infrastructure\obj\Release\net9.0\ModernTorrent.Infrastructure.AssemblyInfoInputs.cache
+D:\modern\src\ModernTorrent.Infrastructure\obj\Release\net9.0\ModernTorrent.Infrastructure.AssemblyInfo.cs
+D:\modern\src\ModernTorrent.Infrastructure\obj\Release\net9.0\ModernTorrent.Infrastructure.csproj.CoreCompileInputs.cache
+D:\modern\src\ModernTorrent.Infrastructure\obj\Release\net9.0\ModernTo.7E4F8461.Up2Date
+D:\modern\src\ModernTorrent.Infrastructure\obj\Release\net9.0\ModernTorrent.Infrastructure.dll
+D:\modern\src\ModernTorrent.Infrastructure\obj\Release\net9.0\refint\ModernTorrent.Infrastructure.dll
+D:\modern\src\ModernTorrent.Infrastructure\obj\Release\net9.0\ModernTorrent.Infrastructure.pdb
+D:\modern\src\ModernTorrent.Infrastructure\obj\Release\net9.0\ref\ModernTorrent.Infrastructure.dll

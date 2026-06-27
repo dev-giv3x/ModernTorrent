@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>ReusableTasks</id>
+    <version>4.0.0</version>
+    <authors>Alan McGovern</authors>
+    <license type="file">LICENSE.md</license>
+    <licenseUrl>https://aka.ms/deprecateLicenseUrl</licenseUrl>
+    <projectUrl>https://github.com/alanmcgovern/ReusableTasks</projectUrl>
+    <description>ReusableTasks is a (nearly) zero allocation Task-like object for use when declaring async methods.</description>
+    <copyright>Alan McGovern</copyright>
+    <tags>threading async task tasks</tags>
+    <repository type="git" url="https://github.com/alanmcgovern/ReusableTasks" branch="master" commit="3c0c1929375b3b3ddc97ff84fe6c59b024f2e85b" />
+    <dependencies>
+      <group targetFramework=".NETCoreApp3.0" />
+      <group targetFramework="net5.0" />
+      <group targetFramework=".NETStandard2.0">
+        <dependency id="System.Runtime.CompilerServices.Unsafe" version="4.5.0" exclude="Build,Analyzers" />
+      </group>
+      <group targetFramework=".NETStandard2.1">
+        <dependency id="System.Runtime.CompilerServices.Unsafe" version="4.5.0" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+</package>

@@ -1,0 +1,33 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="ModernTorrent.App.Views.HistoryView">
+  <Grid Margin="28" RowDefinitions="Auto,*" RowSpacing="22">
+    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+      <StackPanel>
+        <TextBlock Text="История" Classes="pageTitle" />
+        <TextBlock Text="Завершенные загрузки сохраняются в SQLite." Classes="subtle" />
+      </StackPanel>
+      <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="10">
+        <Button Content="Обновить" Command="{Binding RefreshCommand}" />
+        <Button Content="Очистить" Classes="danger" Command="{Binding ClearCommand}" />
+      </StackPanel>
+    </Grid>
+
+    <ScrollViewer Grid.Row="1">
+      <ItemsControl ItemsSource="{Binding History}">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate>
+            <Border Classes="listRow">
+              <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="8">
+                <TextBlock Text="{Binding Title}" Classes="releaseTitle" />
+                <TextBlock Grid.Column="1" Text="{Binding Size}" Classes="pill" />
+                <TextBlock Grid.Row="1" Text="{Binding SavePath}" Classes="pathText" TextWrapping="Wrap" />
+                <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding CompletedAt}" Classes="subtle" />
+              </Grid>
+            </Border>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </ScrollViewer>
+  </Grid>
+</UserControl>

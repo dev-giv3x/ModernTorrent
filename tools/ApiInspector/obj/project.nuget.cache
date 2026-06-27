@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "dgSpecHash": "F9gSyCHqhqs=",
+  "success": true,
+  "projectFilePath": "D:\\modern\\tools\\ApiInspector\\ApiInspector.csproj",
+  "expectedPackageFiles": [
+    "D:\\modern\\.nuget\\packages\\mono.nat\\3.0.0\\mono.nat.3.0.0.nupkg.sha512",
+    "D:\\modern\\.nuget\\packages\\monotorrent\\3.0.2\\monotorrent.3.0.2.nupkg.sha512",
+    "D:\\modern\\.nuget\\packages\\reusabletasks\\4.0.0\\reusabletasks.4.0.0.nupkg.sha512"
+  ],
+  "logs": []
+}

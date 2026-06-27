@@ -1,0 +1,66 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:ModernTorrent.App.ViewModels"
+        xmlns:views="clr-namespace:ModernTorrent.App.Views"
+        x:Class="ModernTorrent.App.Views.MainWindow"
+        Width="1360"
+        Height="860"
+        MinWidth="1040"
+        MinHeight="680"
+        Title="ModernTorrent">
+  <Window.DataTemplates>
+    <DataTemplate DataType="{x:Type vm:MediaDetailsViewModel}">
+      <views:MediaDetailsView />
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type vm:SearchViewModel}">
+      <views:SearchView />
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type vm:DownloadsViewModel}">
+      <views:DownloadsView />
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type vm:HistoryViewModel}">
+      <views:HistoryView />
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type vm:FavoritesViewModel}">
+      <views:FavoritesView />
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type vm:SettingsViewModel}">
+      <views:SettingsView />
+    </DataTemplate>
+  </Window.DataTemplates>
+
+  <Grid Background="{StaticResource AppBackgroundBrush}" ColumnDefinitions="260,*">
+    <Border Classes="sidebar">
+      <Grid RowDefinitions="Auto,*,Auto">
+        <StackPanel Spacing="4">
+          <TextBlock Text="ModernTorrent" Classes="brand" />
+          <TextBlock Text="{Binding ActiveSection}" Classes="sidebarSubtle" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Margin="0,32,0,0" Spacing="10">
+          <Button Classes="nav" Content="Главная" Command="{Binding NavigateCommand}" CommandParameter="Главная" />
+          <Button Classes="nav" Content="Загрузки" Command="{Binding NavigateCommand}" CommandParameter="Загрузки" />
+          <Button Classes="nav" Content="История" Command="{Binding NavigateCommand}" CommandParameter="История" />
+          <Button Classes="nav" Content="Избранное" Command="{Binding NavigateCommand}" CommandParameter="Избранное" />
+          <Button Classes="nav" Content="Настройки" Command="{Binding NavigateCommand}" CommandParameter="Настройки" />
+        </StackPanel>
+
+        <Border Grid.Row="2" Classes="savePanel">
+          <StackPanel Spacing="10">
+            <TextBlock Text="Папка сохранения" Classes="label" />
+            <TextBlock Text="{Binding SaveDirectory}" TextWrapping="Wrap" Classes="pathText" />
+            <Button Content="Выбрать папку" Command="{Binding ChooseFolderCommand}" />
+          </StackPanel>
+        </Border>
+      </Grid>
+    </Border>
+
+    <ContentControl Grid.Column="1" Content="{Binding CurrentPage}">
+      <ContentControl.Transitions>
+        <Transitions>
+          <DoubleTransition Property="Opacity" Duration="0:0:0.22" />
+        </Transitions>
+      </ContentControl.Transitions>
+    </ContentControl>
+  </Grid>
+</Window>

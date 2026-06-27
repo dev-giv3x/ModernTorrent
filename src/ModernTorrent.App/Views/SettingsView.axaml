@@ -1,0 +1,48 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="ModernTorrent.App.Views.SettingsView">
+  <ScrollViewer Margin="28">
+    <StackPanel Spacing="22" MaxWidth="760">
+      <StackPanel Spacing="6">
+        <TextBlock Text="Настройки" Classes="pageTitle" />
+        <TextBlock Text="Подключите Jackett/Torznab и TMDB для полноценного поиска. Без них доступен демо-каталог." Classes="subtle" TextWrapping="Wrap" />
+      </StackPanel>
+
+      <Border Classes="detailsPanel">
+        <StackPanel Spacing="14">
+          <TextBlock Text="Источники поиска" Classes="sectionTitle" />
+          <CheckBox Content="Использовать демо-каталог (без Jackett)" IsChecked="{Binding UseDemoCatalog}" />
+          <TextBox PlaceholderText="TMDB API Key" Text="{Binding TmdbApiKey}" PasswordChar="*" />
+          <TextBox PlaceholderText="Torznab URL (Jackett)" Text="{Binding TorznabBaseUrl}" />
+          <TextBox PlaceholderText="Torznab API Key" Text="{Binding TorznabApiKey}" PasswordChar="*" />
+          <TextBlock Text="Пример Torznab URL: http://127.0.0.1:9117/api/v2.0/indexers/all/results/torznab/api" Classes="subtle" TextWrapping="Wrap" />
+        </StackPanel>
+      </Border>
+
+      <Border Classes="detailsPanel">
+        <StackPanel Spacing="14">
+          <TextBlock Text="Загрузки" Classes="sectionTitle" />
+          <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+            <TextBlock Text="Папка сохранения" VerticalAlignment="Center" Classes="label" />
+            <TextBox Grid.Column="1" Text="{Binding SaveDirectory}" />
+          </Grid>
+          <Grid ColumnDefinitions="Auto,*,Auto,*" ColumnSpacing="12">
+            <TextBlock Text="Качество по умолчанию" VerticalAlignment="Center" Classes="label" />
+            <TextBox Grid.Column="1" Text="{Binding DefaultQuality}" />
+            <TextBlock Grid.Column="2" Text="Мин. сидов" VerticalAlignment="Center" Classes="label" />
+            <NumericUpDown Grid.Column="3" Minimum="0" Maximum="10000" Value="{Binding MinSeeders}" />
+          </Grid>
+          <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+            <TextBlock Text="Одновременных загрузок (0 = без лимита)" VerticalAlignment="Center" Classes="label" />
+            <NumericUpDown Grid.Column="1" Minimum="0" Maximum="50" Value="{Binding MaxConcurrentDownloads}" />
+          </Grid>
+        </StackPanel>
+      </Border>
+
+      <StackPanel Orientation="Horizontal" Spacing="12">
+        <Button Content="Сохранить" Classes="primary" Command="{Binding SaveCommand}" />
+        <TextBlock Text="{Binding StatusMessage}" VerticalAlignment="Center" Classes="subtle" TextWrapping="Wrap" />
+      </StackPanel>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

@@ -1,0 +1,74 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>MonoTorrent</id>
+    <version>3.0.2</version>
+    <authors>Alan McGovern,Olivier Dufour</authors>
+    <license type="file">LICENSE</license>
+    <licenseUrl>https://aka.ms/deprecateLicenseUrl</licenseUrl>
+    <projectUrl>https://github.com/alanmcgovern/monotorrent</projectUrl>
+    <description>MonoTorrent is a cross platform and open source implementation of the BitTorrent protocol. It supports many advanced features such as Encryption, DHT, Peer Exchange, Web Seeding and Magnet Links.
+        Notable features include:
+        -Encryption
+        -Dht
+        -Peer Exchange (uTorrent style)
+        -Local Peer Discovery
+        -Web Seeding (getright style)
+        -Magnet Links / Metadata download
+        -IPV6
+        -FAST Extensions
+        -Sparse files (NTFS file system)
+        -Multi-tracker torrents
+        -Compact tracker responses
+        -IP Address white listing / black listing
+        -Fast Resume
+        -Initial Seeding (super seeding)
+        -Selective downloading
+        -Prioritised downloading
+        -Full bittorrent tracker
+        -Dynamic request queue size
+        -Memory Cache
+        -Endgame mode
+        -Per torrent and global rate limiting
+        -Individual file relocation</description>
+    <copyright>Alan McGovern, Gregor Burger</copyright>
+    <tags>bittorrent torrent library tracker dht c# csharp dotnet .NET p2p</tags>
+    <repository type="git" url="https://github.com/alanmcgovern/monotorrent" branch="master" commit="e78faebd0aec117146cffccaaea987ab0629eec0" />
+    <dependencies>
+      <group targetFramework=".NETFramework4.7.2">
+        <dependency id="Mono.Nat" version="3.0.0" exclude="Compile,Build,Analyzers" />
+        <dependency id="ReusableTasks" version="4.0.0" exclude="Build,Analyzers" />
+        <dependency id="StandardSocketsHttpHandler" version="2.2.0.4" exclude="Build,Analyzers" />
+        <dependency id="System.Memory" version="4.5.1" exclude="Build,Analyzers" />
+      </group>
+      <group targetFramework=".NETCoreApp3.0">
+        <dependency id="Mono.Nat" version="3.0.0" exclude="Compile,Build,Analyzers" />
+        <dependency id="ReusableTasks" version="4.0.0" exclude="Build,Analyzers" />
+        <dependency id="StandardSocketsHttpHandler" version="2.2.0.4" exclude="Build,Analyzers" />
+      </group>
+      <group targetFramework="net5.0">
+        <dependency id="Mono.Nat" version="3.0.0" exclude="Compile,Build,Analyzers" />
+        <dependency id="ReusableTasks" version="4.0.0" exclude="Build,Analyzers" />
+      </group>
+      <group targetFramework="net6.0">
+        <dependency id="Mono.Nat" version="3.0.0" exclude="Compile,Build,Analyzers" />
+        <dependency id="ReusableTasks" version="4.0.0" exclude="Build,Analyzers" />
+      </group>
+      <group targetFramework=".NETStandard2.0">
+        <dependency id="Mono.Nat" version="3.0.0" exclude="Compile,Build,Analyzers" />
+        <dependency id="ReusableTasks" version="4.0.0" exclude="Build,Analyzers" />
+        <dependency id="StandardSocketsHttpHandler" version="2.2.0.4" exclude="Build,Analyzers" />
+        <dependency id="System.Memory" version="4.5.1" exclude="Build,Analyzers" />
+      </group>
+      <group targetFramework=".NETStandard2.1">
+        <dependency id="Mono.Nat" version="3.0.0" exclude="Compile,Build,Analyzers" />
+        <dependency id="ReusableTasks" version="4.0.0" exclude="Build,Analyzers" />
+        <dependency id="StandardSocketsHttpHandler" version="2.2.0.4" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+    <frameworkAssemblies>
+      <frameworkAssembly assemblyName="System.Net.Http" targetFramework=".NETFramework4.7.2" />
+      <frameworkAssembly assemblyName="System.Web" targetFramework=".NETFramework4.7.2" />
+    </frameworkAssemblies>
+  </metadata>
+</package>

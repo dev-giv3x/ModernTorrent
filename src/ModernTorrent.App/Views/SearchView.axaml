@@ -1,0 +1,135 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:models="clr-namespace:ModernTorrent.Core.Models;assembly=ModernTorrent.Core"
+             xmlns:vm="clr-namespace:ModernTorrent.App.ViewModels" x:Class="ModernTorrent.App.Views.SearchView"
+             x:DataType="vm:SearchViewModel">
+
+  <Grid RowDefinitions="Auto,*"
+        Margin="24"
+        RowSpacing="16">
+
+    <!-- TOP BAR -->
+    <Grid Grid.Row="0"
+          RowDefinitions="Auto,Auto"
+          RowSpacing="12">
+
+      <!-- Поиск и дропдауны -->
+      <Grid Grid.Row="0" 
+            ColumnDefinitions="*,140,160,120"
+            ColumnSpacing="12">
+
+        <TextBox PlaceholderText="Фильм, сериал, аниме или жанр"
+                 Text="{Binding Query}"
+                 Classes="searchBox"
+                 KeyDown="OnSearchKeyDown"/>
+
+        <ComboBox Grid.Column="1"
+                  ItemsSource="{Binding QualityOptions}"
+                  SelectedItem="{Binding SelectedQuality}" />
+
+        <ComboBox Grid.Column="2"
+                  ItemsSource="{Binding SortModes}"
+                  SelectedItem="{Binding SelectedSortMode}" />
+
+        <Button Grid.Column="3"
+                Content="Поиск"
+                Classes="primary"
+                Command="{Binding SearchCommand}"
+                HorizontalAlignment="Stretch"
+                HorizontalContentAlignment="Center"/>
+      </Grid>
+
+      <!-- Кнопки категорий -->
+      <StackPanel Grid.Row="1" 
+                  Orientation="Horizontal"
+                  Spacing="8">
+        <Button Content="Все" Command="{Binding SetKindCommand}" />
+        <Button Content="Фильмы"
+                Command="{Binding SetKindCommand}"
+                CommandParameter="{x:Static models:MediaKind.Movie}" />
+        <Button Content="Сериалы"
+                Command="{Binding SetKindCommand}"
+                CommandParameter="{x:Static models:MediaKind.Series}" />
+        <Button Content="Аниме"
+                Command="{Binding SetKindCommand}"
+                CommandParameter="{x:Static models:MediaKind.Anime}" />
+      </StackPanel>
+    </Grid>
+
+    <!-- MAIN CONTENT -->
+    <Grid Grid.Row="1"
+          ColumnDefinitions="*"
+          ColumnSpacing="16">
+
+      <!-- LEFT: RESULTS -->
+      <Grid RowDefinitions="Auto,*"
+            RowSpacing="12">
+
+        <!-- FILTER BAR -->
+        <!-- <Border Classes="filterBar" Padding="12"> -->
+        <!--   <Grid ColumnDefinitions="Auto,120,Auto,120,Auto,120,*,Auto" -->
+        <!--         ColumnSpacing="10"> -->
+        <!-- -->
+        <!--     <TextBlock Text="Мин. сидов" VerticalAlignment="Center"/> -->
+        <!--     <NumericUpDown Grid.Column="1" Minimum="0" Maximum="10000" Value="{Binding MinSeeders}" /> -->
+        <!-- -->
+        <!--     <TextBlock Grid.Column="2" Text="Мин. ГБ" VerticalAlignment="Center"/> -->
+        <!--     <NumericUpDown Grid.Column="3" Minimum="0" Maximum="1000" Value="{Binding MinSizeGb}" /> -->
+        <!-- -->
+        <!--     <TextBlock Grid.Column="4" Text="Макс. ГБ" VerticalAlignment="Center"/> -->
+        <!--     <NumericUpDown Grid.Column="5" Minimum="0" Maximum="1000" Value="{Binding MaxSizeGb}" /> -->
+        <!-- -->
+        <!--     <TextBlock Grid.Column="6" -->
+        <!--                Text="{Binding StatusMessage}" -->
+        <!--                VerticalAlignment="Center" -->
+        <!--                TextWrapping="Wrap" -->
+        <!--                Margin="10,0"/> -->
+
+            <!-- <Button Grid.Column="7" -->
+            <!--         Content="В избранное" -->
+            <!--         Command="{Binding FavoriteSelectedCommand}" /> -->
+          </Grid>
+        <!-- </Border> -->
+
+        <!-- RESULTS GRID -->
+      <ScrollViewer Grid.Row="1">
+          <ItemsControl ItemsSource="{Binding Results}">
+              <ItemsControl.ItemsPanel>
+                  <ItemsPanelTemplate>
+                      <WrapPanel />
+                  </ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+
+              <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                      <Button Classes="mediaCard"
+                              Command="{Binding $parent[UserControl].((vm:SearchViewModel)DataContext).OpenMediaDetailsCommand}"
+                              CommandParameter="{Binding}"
+                              Width="188"
+                              Margin="6">
+                          <Grid RowDefinitions="250,Auto,Auto,Auto" RowSpacing="6">
+                              <Border Classes="posterPlaceholder" Height="250" 
+                                      IsVisible="{Binding PosterImage, Converter={x:Static ObjectConverters.IsNull}}"/>
+                              <Image Source="{Binding PosterImage}" 
+                                     RenderOptions.BitmapInterpolationMode="LowQuality"
+                                     Width="188" Height="250"
+                                     Stretch="Uniform" 
+                                     IsVisible="{Binding PosterImage, Converter={x:Static ObjectConverters.IsNotNull}}"/>
+                        
+                              <TextBlock Grid.Row="1" Text="{Binding Title}" TextWrapping="Wrap" Classes="cardTitle"/>
+                              <TextBlock Grid.Row="2" Text="{Binding GenresText}" TextWrapping="Wrap" Classes="cardMeta"/>
+                              <Grid Grid.Row="3" ColumnDefinitions="*,Auto" Margin="0,6,0,0">
+                                  <TextBlock Text="{Binding Kind}" Classes="pill"/>
+                                  <TextBlock Grid.Column="1" Text="{Binding Rating}" Classes="rating"/>
+                              </Grid>
+                          </Grid>
+                      </Button>
+                  </DataTemplate>
+              </ItemsControl.ItemTemplate>
+          </ItemsControl>
+      </ScrollViewer>
+      </Grid>
+
+    </Grid>
+  <!-- </Grid> -->
+</UserControl>

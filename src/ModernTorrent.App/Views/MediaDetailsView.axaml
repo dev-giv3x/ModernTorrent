@@ -1,0 +1,106 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:ModernTorrent.App.ViewModels"
+             x:Class="ModernTorrent.App.Views.MediaDetailsView"
+             x:DataType="vm:MediaDetailsViewModel">
+  
+  <ScrollViewer>
+    <Grid RowDefinitions="Auto, *, Auto" Margin="32">
+      <StackPanel Grid.Row="1" Spacing="24">
+        
+        <Grid ColumnDefinitions="Auto,*,Auto">
+          <Button Content="Назад" 
+                  Command="{Binding GoBackCommand}" 
+                  Classes="nav" 
+                  Padding="16,8"/>
+          
+          <ToggleButton Grid.Column="2" 
+                        IsChecked="{Binding IsFavorite}" 
+                        Command="{Binding ToggleFavoriteCommand}"
+                        Content="❤" 
+                        FontSize="22"
+                        Background="Transparent"/>
+        </Grid>
+
+        <Grid ColumnDefinitions="Auto,*">
+          <Border CornerRadius="8" ClipToBounds="True" Width="220" Height="320" Background="#202020">
+            <Image Source="{Binding PosterImage}" Stretch="UniformToFill"/>
+          </Border>
+
+          <StackPanel Grid.Column="1" Margin="32,0,0,0" Spacing="12">
+            <TextBlock Text="{Binding Title}" FontSize="36" FontWeight="Bold" TextWrapping="Wrap"/>
+            
+            <StackPanel Orientation="Horizontal" Spacing="16">
+              <Border Background="#2C2C2C" CornerRadius="4" Padding="8,4">
+                <TextBlock Text="{Binding Year}" Foreground="#E0E0E0" FontWeight="SemiBold"/>
+              </Border>
+              <Border Background="#1B5E20" CornerRadius="4" Padding="8,4">
+                <StackPanel Orientation="Horizontal" Spacing="4">
+                  <TextBlock Text="★" Foreground="#FFD700"/>
+                  <TextBlock Text="{Binding Rating}" Foreground="White" FontWeight="Bold"/>
+                </StackPanel>
+              </Border>
+            </StackPanel>
+            
+            <TextBlock Text="{Binding Description}" 
+                       TextWrapping="Wrap" 
+                       FontSize="15" 
+                       LineHeight="22" 
+                       Opacity="0.7" 
+                       Margin="0,12,0,0"/>
+          </StackPanel>
+        </Grid>
+
+        <Border Height="1" Background="#202020" Margin="0,16"/>
+
+        <StackPanel Spacing="12">
+          <TextBlock Text="Доступные раздачи" FontSize="22" FontWeight="SemiBold"/>
+          
+          <TextBlock Text="{Binding StatusMessage}" 
+                     Foreground="#4CAF50" 
+                     FontSize="14" 
+                     IsVisible="{Binding StatusMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+
+          <ItemsControl ItemsSource="{Binding Torrents}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:TorrentReleaseViewModel">
+                <Border Background="#1C1C1E" CornerRadius="8" Padding="16" Margin="0,0,0,10">
+                  <Grid ColumnDefinitions="*, Auto, Auto, Auto">
+          
+                    <StackPanel VerticalAlignment="Center" Margin="0,0,16,0" Spacing="4">
+                      <TextBlock Text="{Binding Title}" FontSize="15" FontWeight="Medium" TextWrapping="Wrap"/>
+                      <TextBlock Text="{Binding Quality}" FontSize="12" Foreground="#8E8E93"/>
+                    </StackPanel>
+
+                    <TextBlock Grid.Column="1" 
+                               Text="{Binding Size}" 
+                               VerticalAlignment="Center" 
+                               Foreground="#8E8E93" 
+                               Margin="16,0" 
+                               FontSize="14"/>
+
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="16,0" Spacing="8">
+                      <TextBlock Text="{Binding Seeders}" Foreground="#30D158" FontWeight="Bold"/>
+                      <TextBlock Text="/" Foreground="#8E8E93"/>
+                      <TextBlock Text="{Binding Peers}" Foreground="#FF453A"/>
+                    </StackPanel>
+
+                    <Button Grid.Column="3" 
+                            Content="Скачать" 
+                            Command="{Binding $parent[UserControl].((vm:MediaDetailsViewModel)DataContext).DownloadReleaseCommand}"
+                            CommandParameter="{Binding}"
+                            Background="#0A84FF" 
+                            Foreground="White"
+                            Padding="20,10" 
+                            CornerRadius="6"/>
+                  </Grid>
+                </Border>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+
+      </StackPanel>
+    </Grid>
+  </ScrollViewer>
+</UserControl>
